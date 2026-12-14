@@ -6,8 +6,8 @@
 <title>Адвент</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="art/back.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="art/back2.jpg">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -37,18 +37,26 @@ body{background:var(--grain),radial-gradient(90% 55% at 50% 0,#2a1d1f,var(--tabl
 .count b{font-weight:600;color:var(--cream)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}
 .tile{position:relative;aspect-ratio:2/3;border:0;border-radius:7px;padding:0;overflow:hidden;font:inherit;cursor:pointer;
-  background:#2a2220 url(art/back-s.jpg) center/cover;color:var(--rose-ink);
+  background:#2a2220 url(art/back2-s.jpg) center/cover;color:var(--rose-ink);
   box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 16px -8px #000}
-.tile b{z-index:1;position:absolute;left:0;right:0;bottom:9%;text-align:center;font:600 19px/1 var(--display);font-variant-numeric:lining-nums}
+.tile b{z-index:1;position:absolute;left:0;bottom:0;padding:4px 7px 3px;font:600 15px/1 var(--display);font-variant-numeric:lining-nums;color:var(--ink);background:var(--cream);border-radius:0 6px 0 0}
 .tile:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .tile.locked{box-shadow:none}
 .tile.locked:before{content:"";position:absolute;inset:0;background:rgba(20,16,18,.74)}
-.tile.locked b{color:#c9a394}
+.tile.locked b{color:#d9b7a8;background:rgba(20,16,18,.6)}
 .tile.ready:after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%) calc(50% + var(--nx)*70%) 0/250% 100%}
 .tile.today{box-shadow:0 0 0 1.5px var(--cream),0 0 26px -2px rgba(246,222,205,.75)}
 .tile.open{background-color:#000}
-.tile.open b{left:0;right:auto;bottom:0;padding:4px 7px 3px;font-size:15px;color:var(--ink);background:var(--cream);border-radius:0 6px 0 0}
+.grid.mosaic{gap:2px}
+.grid.mosaic .tile{border-radius:2px;box-shadow:none}
+.grid.mosaic .finale{margin-top:12px;grid-template-columns:1fr calc((100% - 6px)/4) 1fr;gap:10px}
+.tile i{position:absolute;inset:0;z-index:2;background-color:var(--cream)}
+.grid.turn .tile{animation:turn .8s both;animation-delay:calc(var(--i)*70ms)}
+.grid.turn .tile i{animation:show .8s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes turn{50%{transform:perspective(600px) rotateY(90deg)}}
+@keyframes show{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+.swap{border:0;background:none;color:var(--rose);padding:8px 12px;cursor:pointer}
 .tile.no{animation:no .35s}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .finale{grid-column:1/-1;display:grid;grid-template-columns:1fr calc((100% - 30px)/4) 1fr;gap:10px;align-items:center;color:var(--rose)}
@@ -72,7 +80,7 @@ body{background:var(--grain),radial-gradient(90% 55% at 50% 0,#2a1d1f,var(--tabl
 .flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,.9,.3,1.12)}
 .flip.down{transform:rotateY(180deg)}
 .side{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 36px 60px -26px #000}
-.side.rear{transform:rotateY(180deg);background:#e9e0d4 url(art/back.jpg) center/cover}
+.side.rear{transform:rotateY(180deg);background:#e9e0d4 url(art/back2.jpg) center/cover}
 .side.face{padding:6px;background:#c99684 url(art/foil.jpg) center/cover;color:var(--cream)}
 .sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
   background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.95) 50%,transparent 68%) calc(50% + var(--nx)*70%) 0/250% 100%}
@@ -85,13 +93,15 @@ body{background:var(--grain),radial-gradient(90% 55% at 50% 0,#2a1d1f,var(--tabl
 .shade{background:linear-gradient(rgba(40,18,20,.45),transparent 20%,transparent 48%,rgba(50,22,24,.62) 78%)}
 .meta{position:absolute;right:0;top:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding:calc(var(--safe-t) + 16px) 18px 0;text-shadow:0 1px 6px rgba(40,15,18,.7)}
 .low{position:absolute;left:16px;right:16px;bottom:calc(var(--safe-b) + 18px);display:flex;flex-direction:column;gap:14px}
+#kind{color:var(--cream);text-shadow:0 1px 6px rgba(40,15,18,.7);margin-bottom:-6px}
 .low h2{font:italic 500 46px/.92 var(--display);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 14px rgba(40,15,18,.75)}
-.scratch{position:relative;height:108px;border-radius:9px;overflow:hidden;background:var(--grain),var(--cream);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 8px 20px -8px rgba(30,10,12,.8)}
+.scratch{position:relative;min-height:108px;border-radius:9px;overflow:hidden;background:var(--grain),var(--cream);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 18px;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 8px 20px -8px rgba(30,10,12,.8)}
 .scratch p{font:italic 500 23px/1.15 var(--display);text-wrap:balance}
+.scratch p.long{font-size:19px;line-height:1.22}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .7s}
 .scratch.done canvas{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.tilt,.flip{transition:none}.tile.no{animation:none}}
+@media (prefers-reduced-motion:reduce){.tilt,.flip{transition:none}.tile.no,.grid.turn .tile,.grid.turn .tile i{animation:none}}
 </style>
 </head>
 <body>
@@ -114,8 +124,9 @@ body{background:var(--grain),radial-gradient(90% 55% at 50% 0,#2a1d1f,var(--tabl
         <i class="sparkle"></i><i class="beam"></i><i class="shade"></i>
         <div class="meta caps"><span id="no"></span><span id="date"></span></div>
         <div class="low">
+          <span class="caps" id="kind"></span>
           <h2 id="title"></h2>
-          <div class="scratch" id="scratch"><p id="hint"></p><canvas id="cover" aria-label="Защитный слой. Сотри его пальцем, чтобы увидеть подсказку"></canvas></div>
+          <div class="scratch" id="scratch"><p id="hint"></p><canvas id="cover" aria-label="Защитный слой. Сотри его пальцем, чтобы увидеть, что на карте"></canvas></div>
         </div>
       </div>
       <i class="sheen"></i>
@@ -125,11 +136,13 @@ body{background:var(--grain),radial-gradient(90% 55% at 50% 0,#2a1d1f,var(--tabl
 <div id="toast" role="status"></div>
 
 <script>
-// Содержимое пока тестовое. Позже карты будут приходить с сервера: только за наступившие дни и только по подписи Telegram.
+// 17 карт. Содержимое (вид, название, текст) приходит с сервера только для тех карт, о которых бот уже написал.
+// Локально вместо сервера читается demo.json, в репозиторий он не попадает.
+const API=location.hostname==='localhost'?'demo.json':'https://zurccxqcskpcpaxrwwkq.supabase.co/functions/v1/advent';
+const KIND={coupon:'Купон',words:'Послание',gift:'Подарок',final:'Финал'};
 const DAYS=[];
-for(let d=15;d<=31;d++)DAYS.push({day:d,no:d-14,title:'Карта '+(d-14),art:'art/test.jpg',thumb:'art/test-s.jpg',alt:'Иллюстрация дня',
-  hint:'Тестовая подсказка на '+d+' декабря'});
-Object.assign(DAYS[5],{title:'Три мандарина',alt:'Три мандарина и подарок на розовом шёлке',hint:'Загляни туда, где живут твои любимые чашки'});
+for(let d=15;d<=31;d++){const n=String(d-14).padStart(2,'0');DAYS.push({day:d,no:d-14,art:'art/'+n+'.jpg',thumb:'art/'+n+'-s.jpg'})}
+let date=0; // сегодняшнее число декабря по времени сервера
 
 const $=id=>document.getElementById(id),tg=window.Telegram&&Telegram.WebApp,root=document.documentElement,q=new URLSearchParams(location.search);
 const pad=n=>String(n).padStart(2,'0');
@@ -137,11 +150,8 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const buzz=kind=>{try{kind==='tap'?tg.HapticFeedback.impactOccurred('medium'):kind?tg.HapticFeedback.notificationOccurred(kind):tg.HapticFeedback.selectionChanged()}catch(e){}};
 const foil=new Image();foil.src='art/foil.jpg';
 
-// какой сегодня день декабря 2026; для проверки можно открыть страницу с ?today=20, а ?reset=1 закрывает все карты заново
-const now=new Date();
-let today=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():now>new Date(2026,11,31)?31:0;
-if(q.has('today'))today=+q.get('today');
-if(q.has('reset'))DAYS.forEach(c=>store.del('card-'+c.day));
+if(q.has('done'))DAYS.forEach(c=>store.set('card-'+c.day,'1')); // для проверки финала: ?done=1 отмечает все карты открытыми
+if(q.has('reset')){DAYS.forEach(c=>store.del('card-'+c.day));store.del('mosaic')} // ?reset=1 закрывает все карты заново
 
 if(tg&&tg.initData!==undefined){
   tg.ready();tg.expand();
@@ -150,30 +160,76 @@ if(tg&&tg.initData!==undefined){
 
 /* ── альбом ── */
 function tile(c){
-  const isOpen=store.get('card-'+c.day)==='1',ready=c.day<=today,t=document.createElement('button');
-  t.className='tile'+(isOpen?' open':ready?' ready':' locked')+(ready&&!isOpen&&c.day===today?' today':'');
+  const ready=!!c.title,isOpen=ready&&store.get('card-'+c.day)==='1',t=document.createElement('button');
+  t.className='tile'+(isOpen?' open':ready?' ready':' locked')+(ready&&!isOpen&&c===newest?' today':'');
   if(isOpen)t.style.backgroundImage='url('+c.thumb+')';
   t.innerHTML='<b>'+c.day+'</b>';
   t.setAttribute('aria-label',c.day+' декабря, '+(isOpen?'карта открыта':ready?'карта ждёт':'ещё закрыто'));
   t.onclick=()=>ready?openCard(c):refuse(t,c);
   return t;
 }
+let newest=null;
 function render(){
-  const g=$('grid');g.innerHTML='';
+  const g=$('grid');g.innerHTML='';g.className='grid';newest=DAYS.filter(c=>c.title).pop();
   DAYS.slice(0,16).forEach(c=>g.appendChild(tile(c)));
   const f=document.createElement('div');f.className='finale';
-  f.innerHTML='<span class="caps">последняя</span><i></i><span class="caps">в полночь</span>';
+  f.innerHTML='<span class="caps">главная</span><i></i><span class="caps">карта года</span>';
   f.replaceChild(tile(DAYS[16]),f.children[1]);g.appendChild(f);
-  const opened=DAYS.filter(c=>store.get('card-'+c.day)==='1').length,waiting=DAYS.filter(c=>c.day<=today&&store.get('card-'+c.day)!=='1').length;
+  const got=DAYS.filter(c=>c.title),opened=got.filter(c=>store.get('card-'+c.day)==='1').length,waiting=got.length-opened;
   $('count').innerHTML='<b>'+pad(opened)+'</b> / '+DAYS.length;
   $('count').setAttribute('aria-label','Открыто '+opened+' из '+DAYS.length);
-  $('note').textContent=today<15?'Первая карта откроется 15 декабря':waiting?(waiting===1?'Тебя ждёт одна карта':'Тебя ждут карты: '+waiting):opened===DAYS.length?'Все карты открыты':'На сегодня всё. Завтра будет новая';
+  $('note').textContent=waiting?(waiting===1?'Тебя ждёт одна карта':'Тебя ждут карты: '+waiting):opened===DAYS.length?'':!loaded?'':!got.length?'Первая карта придёт 15 декабря':newest.day<date?'Сегодняшняя карта ещё в пути':'На сегодня всё. Завтра будет новая';
+  if(opened===DAYS.length)mosaic();
 }
+
+/* ── финал: когда открыты все 17 карт, альбом складывается в надпись ── */
+let showCards=false;
+async function mosaic(){
+  const g=$('grid'),tiles=[...g.querySelectorAll('.tile')],note=$('note');
+  note.innerHTML='<button class="swap caps">'+(showCards?'показать надпись':'показать карты')+'</button>';
+  note.firstChild.onclick=()=>{showCards=!showCards;render()};
+  if(showCards)return;
+  g.classList.add('mosaic');
+  try{await document.fonts.load('italic 600 80px "Cormorant Garamond"','С Новым годом, любимая')}catch(e){}
+  if(!foil.complete)await new Promise(r=>foil.onload=foil.onerror=r);
+  const d=Math.min(devicePixelRatio||1,2),t0=tiles[0],t15=tiles[15],W=g.offsetWidth,H=t15.offsetTop+t15.offsetHeight-t0.offsetTop;
+  const sheet=(w,h,draw)=>{
+    const c=document.createElement('canvas');c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);
+    x.fillStyle='#f6efe6';x.fillRect(0,0,w,h);
+    x.fillStyle=foil.naturalWidth?x.createPattern(foil,'repeat'):'#c58a78';x.strokeStyle=x.fillStyle;x.textAlign='center';x.textBaseline='middle';
+    draw(x);return 'url('+c.toDataURL('image/jpeg',.9)+')';
+  };
+  const star=(x,cx,cy,r)=>{x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,k=i%2?r*.3:r;x.lineTo(cx+Math.sin(a)*k,cy-Math.cos(a)*k)}x.fill()};
+  const big=sheet(W,H,x=>{
+    x.lineWidth=1.5;x.strokeRect(9,9,W-18,H-18);x.lineWidth=.75;x.strokeRect(14,14,W-28,H-28);
+    let size=H*.2;x.font='italic 600 '+size+'px "Cormorant Garamond",serif';
+    size*=Math.min(1,W*.82/x.measureText('С Новым').width);
+    x.font='italic 600 '+size+'px "Cormorant Garamond",serif';
+    const words=()=>{x.fillText('С Новым',W/2,H*.375);x.fillText('годом,',W/2,H*.625);x.fillText('любимая',W/2,H*.865)};
+    words();star(x,W/2,H*.135,H*.05);
+    x.fillStyle='rgba(120,52,48,.4)';words(); // затемняем фольгу, чтобы буквы читались
+  });
+  const w=t0.offsetWidth,hh=t0.offsetHeight,last=sheet(w,hh,x=>{
+    x.lineWidth=1;x.strokeRect(5,5,w-10,hh-10);
+    x.font='600 '+w*.36+'px "Cormorant Garamond",serif';x.fillText('2027',w/2,hh/2);
+  });
+  const first=!store.get('mosaic');store.set('mosaic','1');
+  tiles.forEach((t,i)=>{
+    const piece=document.createElement('i');t.style.setProperty('--i',i);
+    piece.style.background=i<16?big+' '+(-t.offsetLeft+t0.offsetLeft)+'px '+(-t.offsetTop+t0.offsetTop)+'px/'+W+'px '+H+'px':last+' 0 0/100% 100%';
+    t.appendChild(piece);
+  });
+  if(first)g.classList.add('turn');
+}
+
 let toastTimer;
+function toast(text){
+  const el=$('toast');el.textContent=text;el.classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),2600);
+}
 function refuse(t,c){
   buzz('error');t.classList.remove('no');void t.offsetWidth;t.classList.add('no');
-  const el=$('toast');el.textContent='Эта карта откроется '+c.day+' декабря';el.classList.add('on');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),2200);
+  toast(c.day===date?'Эта карта придёт сегодня. Жди сообщение':'Эта карта откроется '+c.day+' декабря');
 }
 
 /* ── карта: появляется рубашкой и переворачивается ── */
@@ -181,7 +237,7 @@ let cur=null,flipTimer;
 function openCard(c){
   cur=c;buzz('tap');
   $('title').textContent=c.title;$('no').textContent='№ '+pad(c.no)+' / '+DAYS.length;$('date').textContent=c.day+' декабря';
-  $('art').src=c.art;$('art').alt=c.alt;$('hint').textContent=c.hint;
+  $('art').src=c.art;$('kind').textContent=KIND[c.kind]||'';$('hint').textContent=c.text;$('hint').classList.toggle('long',c.text.length>90);
   const fl=$('flip');fl.style.transition='none';fl.classList.add('down');
   $('view').hidden=false;$('album').setAttribute('aria-hidden','true');
   try{tg.BackButton.show()}catch(e){}
@@ -230,12 +286,12 @@ function paintCover(){
   ctx.fillStyle='rgba(110,52,58,.92)';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font='600 '+10*d+'px "Golos Text",system-ui,sans-serif';
   try{ctx.letterSpacing=3.2*d+'px'}catch(e){}
-  ctx.fillText('СОТРИ И УЗНАЙ, ГДЕ ПОДАРОК',w/2,h/2);
+  ctx.fillText('СОТРИ И УЗНАЙ, ЧТО СЕГОДНЯ',w/2,h/2);
 }
 function point(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
 function rub(e){
   const p=point(e);
-  ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='#000';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=cv.height*.36;
+  ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='#000';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=40*cv.width/box.offsetWidth;
   ctx.beginPath();ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x+.01,p.y);ctx.stroke();
   last=p;if(++ticks%6===0){buzz();check()}
 }
@@ -248,7 +304,13 @@ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catc
 cv.addEventListener('pointermove',e=>{if(last)rub(e)});
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{if(last){last=null;check()}}));
 
+/* ── загрузка карт ── */
+let loaded=false;
 render();
+(API==='demo.json'?fetch(API):fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg?tg.initData:'',all:q.has('all')})}))
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(d=>{date=d.date;d.cards.forEach(c=>Object.assign(DAYS[c.no-1],c));loaded=true;render()})
+  .catch(()=>toast('Карты не загрузились. Закрой и открой календарь ещё раз'));
 </script>
 </body>
 </html>
